@@ -175,6 +175,9 @@
     <string name="help_backends_title">Root vs Shizuku</string>
     <string name="help_root_desc">Root (UID 1000): Full separation, live speaker &amp; external sliders, and automatic concurrent playback across Android 12–16+ ROMs.</string>
     <string name="help_shizuku_desc">Shizuku (UID 2000): Rootless mode supporting full audio separation, Phone First mode, Quick Switcher, and sliders. Concurrent playback depends on ROM support.</string>
+    <string name="help_resilience_title">Keep Routing Alive</string>
+    <string name="help_resilience_desc">Routing runs in a foreground service with a persistent notification and restarts itself after a reboot or app update. For the few phones that still stop it in Doze, exempt this app from battery optimization below. Some manufacturers may still need their own "running in background" setting enabled.</string>
+    <string name="help_resilience_action">Ignore battery optimizations</string>
 
     <string name="about_section_title">About</string>
     <string name="about_version_format">Version %1$s (%2$d)</string>
