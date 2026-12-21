@@ -6,7 +6,7 @@
     <string name="notif_channel_name">Separate Sound Status</string>
     <string name="notif_channel_desc">Shows live audio routing status between external audio and phone speaker</string>
     <string name="notif_live_channel_name">Live Sound Status</string>
-    <string name="notif_live_channel_desc">Shows active routing in Android Live Updates and Dynamic Island</string>
+    <string name="notif_live_channel_desc">Shows active routing in Android Live Updates</string>
     <string name="notif_preparing">Preparing audio routing…</string>
     <string name="notif_select_app">Select an app to route to external audio</string>
     <string name="notif_waiting_bluetooth">Waiting for Bluetooth audio…</string>
@@ -30,9 +30,6 @@
     <string name="notif_action_vol_up">+10%</string>
     <string name="notif_target_short_speaker">Phone</string>
     <string name="notif_target_short_app">App</string>
-    <string name="notif_island_right_sub">Others → Speaker</string>
-    <string name="notif_island_right_sub_phone_first">Phone Normal</string>
-    <string name="notif_island_waiting">Standby</string>
     <string name="notif_pill_idle">Split Audio</string>
 
     <!-- Status Card -->
@@ -120,17 +117,12 @@
     <string name="volume_unsupported">Per-device speaker control requires Android 13+; external volume works on all versions.</string>
     <string name="option_notif_style_title">Notification Style</string>
     <string name="notif_style_auto">Auto</string>
-    <string name="notif_style_island">Island</string>
     <string name="notif_style_live">Live</string>
     <string name="notif_style_standard">Standard</string>
-    <string name="notif_style_auto_bridge_desc">Uses Android Live Notification (natively integrated by this system).</string>
-    <string name="notif_style_auto_island_desc">Automatically uses Dynamic Island (falls back to Live Update or Standard).</string>
     <string name="notif_style_auto_live_desc">Automatically uses Android Live Updates in status bar (falls back to Standard).</string>
-    <string name="notif_style_island_desc">Displays live routing in HyperOS Dynamic Island &amp; Focus Notification.</string>
     <string name="notif_style_live_desc" formatted="false">Displays a promoted Live Notification bar with direct −10% / +10% controls.</string>
     <string name="notif_style_standard_desc">Shows a classic notification with volume bar and quick step buttons.</string>
     <string name="notif_perm_enable_live">Enable Live Updates in system settings</string>
-    <string name="notif_perm_enable_island">Allow Focus notifications in system settings</string>
     <string name="option_notif_target_title">Notification Bar Controls</string>
     <string name="notif_target_external">App / External</string>
     <string name="notif_target_speaker">Phone Speaker</string>

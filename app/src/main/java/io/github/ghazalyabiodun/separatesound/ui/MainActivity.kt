@@ -274,8 +274,6 @@ class MainActivity : ComponentActivity() {
         when (effective) {
             NotificationDisplayMode.LIVE_UPDATE ->
                 NotificationCapabilitiesHelper.openPromotionSettings(this)
-            NotificationDisplayMode.HYPER_ISLAND ->
-                NotificationCapabilitiesHelper.openAppNotificationSettings(this)
             else -> NotificationCapabilitiesHelper.openAppNotificationSettings(this)
         }
     }

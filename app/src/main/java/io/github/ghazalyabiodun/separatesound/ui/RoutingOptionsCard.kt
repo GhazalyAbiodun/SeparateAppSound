@@ -305,7 +305,6 @@ private fun NotificationStyleSection(
         supportedModes.map { mode ->
             val labelRes = when (mode) {
                 NotificationDisplayMode.AUTO -> R.string.notif_style_auto
-                NotificationDisplayMode.HYPER_ISLAND -> R.string.notif_style_island
                 NotificationDisplayMode.LIVE_UPDATE -> R.string.notif_style_live
                 NotificationDisplayMode.STANDARD -> R.string.notif_style_standard
             }
@@ -332,12 +331,7 @@ private fun NotificationStyleSection(
 
     Spacer(modifier = Modifier.height(6.dp))
     val descRes = when (selectedOption) {
-        NotificationDisplayMode.AUTO -> when {
-            caps.systemBridgesLiveUpdates -> R.string.notif_style_auto_bridge_desc
-            caps.supportsHyperIsland -> R.string.notif_style_auto_island_desc
-            else -> R.string.notif_style_auto_live_desc
-        }
-        NotificationDisplayMode.HYPER_ISLAND -> R.string.notif_style_island_desc
+        NotificationDisplayMode.AUTO -> R.string.notif_style_auto_live_desc
         NotificationDisplayMode.LIVE_UPDATE -> R.string.notif_style_live_desc
         NotificationDisplayMode.STANDARD -> R.string.notif_style_standard_desc
     }
@@ -351,8 +345,6 @@ private fun NotificationStyleSection(
     val permissionTextRes = when {
         effectiveMode == NotificationDisplayMode.LIVE_UPDATE && !caps.liveUpdateGranted ->
             R.string.notif_perm_enable_live
-        effectiveMode == NotificationDisplayMode.HYPER_ISLAND && !caps.hyperIslandGranted ->
-            R.string.notif_perm_enable_island
         else -> null
     }
     if (permissionTextRes != null) {

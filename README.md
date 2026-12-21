@@ -20,7 +20,7 @@
 - **Standard & Phone First Modes:** Use **Standard** mode or switch to **Phone First** so side volume buttons control the phone speaker while only selected apps route to external audio.
 - **Keep Alerts & Ringtone on Phone:** Route notifications, ringtones, and alarms to your phone speaker instead of the external speaker.
 - **Independent Volume Control:** Adjust separated app volume and phone speaker volume independently from the notification bar (`-10%` / `+10%`), main screen, or Quick Audio Switcher.
-- **Quick Audio Switcher & Live Notifications:** Switch apps, toggle routing, and adjust live volumes from a floating panel, with **Auto**, **HyperOS Dynamic Island**, **Live**, and **Standard** notification styles.
+- **Quick Audio Switcher & Live Notifications:** Switch apps, toggle routing, and adjust live volumes from a floating panel, with **Auto**, **Live**, and **Standard** notification styles.
 - **Update Alerts:** Optional automatic or manual update checks against GitHub Releases (Stable & Beta channels) with direct links to download or skip.
 
 ### Beta / Experimental
@@ -30,7 +30,7 @@
 ## Demo
 
 <p align="center">
-  <img src="docs/assets/demo.gif" width="260" alt="Quick Audio Switcher and Dynamic Island Demo">
+  <img src="docs/assets/demo.gif" width="260" alt="Quick Audio Switcher and Live Notification Demo">
 </p>
 
 ## Screenshots
@@ -104,7 +104,7 @@ Get the latest APK from [Releases](https://github.com/GhazalyAbiodun/SeparateApp
 
 - **Non-root first:** Powered by **Shizuku** (`Auto` uses Shizuku on standard non-rooted devices, and only uses `su` for convenience if root is already present).
 - **External output scopes:** Supports **Bluetooth Only** or **BT + AUX / USB** (3.5mm AUX and USB-C audio).
-- **Notification styles:** Supports **Auto**, **Island** (HyperOS Dynamic Island & Focus Notification), **Live**, and **Standard**, plus optional app-icon-only mode.
+- **Notification styles:** Supports **Auto**, **Live**, and **Standard**, plus optional app-icon-only mode.
 
 ```bash
 ./gradlew testDebugUnitTest

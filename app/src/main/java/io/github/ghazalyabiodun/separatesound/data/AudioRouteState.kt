@@ -72,7 +72,6 @@ enum class ThemeMode {
 
 enum class NotificationDisplayMode {
     AUTO,
-    HYPER_ISLAND,
     LIVE_UPDATE,
     STANDARD
 }
@@ -109,33 +108,20 @@ enum class VolumeControlTarget {
 
 data class NotificationCapabilities(
     val supportsLiveUpdate: Boolean = false,
-    val liveUpdateGranted: Boolean = false,
-    val supportsHyperIsland: Boolean = false,
-    val hyperIslandProtocol: Int = 0,
-    val hyperIslandGranted: Boolean = false,
-    val systemBridgesLiveUpdates: Boolean = false
+    val liveUpdateGranted: Boolean = false
 ) {
     val hasEnhancedModes: Boolean
-        get() = supportsLiveUpdate || supportsHyperIsland
+        get() = supportsLiveUpdate
 
     fun supportedModes(): List<NotificationDisplayMode> = buildList {
-        if (hasEnhancedModes) add(NotificationDisplayMode.AUTO)
-        if (supportsHyperIsland) add(NotificationDisplayMode.HYPER_ISLAND)
+        if (supportsLiveUpdate) add(NotificationDisplayMode.AUTO)
         if (supportsLiveUpdate) add(NotificationDisplayMode.LIVE_UPDATE)
         add(NotificationDisplayMode.STANDARD)
     }
 
     fun resolveEffectiveMode(mode: NotificationDisplayMode): NotificationDisplayMode = when (mode) {
-        NotificationDisplayMode.AUTO -> when {
-            supportsLiveUpdate && (!supportsHyperIsland || systemBridgesLiveUpdates) ->
-                NotificationDisplayMode.LIVE_UPDATE
-            supportsHyperIsland && hyperIslandGranted -> NotificationDisplayMode.HYPER_ISLAND
-            supportsLiveUpdate -> NotificationDisplayMode.LIVE_UPDATE
-            supportsHyperIsland -> NotificationDisplayMode.HYPER_ISLAND
-            else -> NotificationDisplayMode.STANDARD
-        }
-        NotificationDisplayMode.HYPER_ISLAND ->
-            if (supportsHyperIsland) NotificationDisplayMode.HYPER_ISLAND else NotificationDisplayMode.STANDARD
+        NotificationDisplayMode.AUTO ->
+            if (supportsLiveUpdate) NotificationDisplayMode.LIVE_UPDATE else NotificationDisplayMode.STANDARD
         NotificationDisplayMode.LIVE_UPDATE ->
             if (supportsLiveUpdate) NotificationDisplayMode.LIVE_UPDATE else NotificationDisplayMode.STANDARD
         NotificationDisplayMode.STANDARD -> NotificationDisplayMode.STANDARD

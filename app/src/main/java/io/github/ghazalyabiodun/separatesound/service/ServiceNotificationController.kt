@@ -18,7 +18,7 @@ import io.github.ghazalyabiodun.separatesound.data.formatCompactSummaryLabel
 import io.github.ghazalyabiodun.separatesound.data.formatSummaryLabel
 import io.github.ghazalyabiodun.separatesound.ui.QuickPanelActivity
 
-/** Builds and updates the foreground routing/mic notification (Standard, Live Update, HyperOS Island). */
+/** Builds and updates the foreground routing/mic notification (Standard or Android Live Update). */
 internal class ServiceNotificationController(
     private val service: Service,
     private val prefs: AppPrefs,
@@ -188,7 +188,7 @@ internal class ServiceNotificationController(
             else -> contentText
         }
 
-        val pillText = HyperIslandPayloadBuilder.buildShortPillText(
+        val pillText = NotificationPillHelper.buildShortPillText(
             appLabel = compactAppsLabel,
             externalName = extName,
             routingActive = routingActive,
@@ -243,50 +243,6 @@ internal class ServiceNotificationController(
                     .setRequestPromotedOngoing(true)
                     .setShortCriticalText(pillText)
                     .build()
-            }
-
-            NotificationDisplayMode.HYPER_ISLAND -> {
-                builder
-                    .setStyle(NotificationCompat.BigTextStyle().bigText(displayContent))
-                    .setCategory(NotificationCompat.CATEGORY_STATUS)
-                val rightTitle = when {
-                    !extName.isNullOrBlank() -> extName
-                    !routingActive && currentStatus.micActive && !currentStatus.activeMicLabel.isNullOrBlank() ->
-                        currentStatus.activeMicLabel
-                    else -> service.getString(R.string.notif_island_waiting)
-                }
-                val rightSub = when {
-                    showVolumeControls -> "$shortTargetLabel $barPercent%"
-                    routingActive && currentStatus.routingDirection == RoutingDirection.PHONE_DEFAULT ->
-                        service.getString(R.string.notif_island_right_sub_phone_first)
-                    routingActive -> service.getString(R.string.notif_island_right_sub)
-                    else -> displayContent
-                }
-                val islandActions = if (showVolumeControls) {
-                    listOf(
-                        HyperIslandPayloadBuilder.ActionSpec("vol_down", volDownTitle, volDownPending, 3),
-                        HyperIslandPayloadBuilder.ActionSpec("vol_up", volUpTitle, volUpPending, 3),
-                        HyperIslandPayloadBuilder.ActionSpec("stop", stopTitle, stopPending, 3)
-                    )
-                } else {
-                    listOf(
-                        HyperIslandPayloadBuilder.ActionSpec("panel", panelTitle, panelPending, 1),
-                        HyperIslandPayloadBuilder.ActionSpec("stop", stopTitle, stopPending, 3)
-                    )
-                }
-                HyperIslandPayloadBuilder.decorateAsHyperIsland(
-                    context = service,
-                    builder = builder,
-                    protocol = caps.hyperIslandProtocol,
-                    title = title,
-                    content = displayContent,
-                    pillText = pillText,
-                    rightTitle = rightTitle,
-                    rightSubtitle = rightSub,
-                    appDrawable = appDrawable,
-                    actions = islandActions,
-                    progressPercent = if (showVolumeControls) barPercent else null
-                )
             }
 
             NotificationDisplayMode.AUTO,
