@@ -2,9 +2,9 @@ name: Android CI
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, my-version ]
   pull_request:
-    branches: [ main ]
+    branches: [ main, my-version ]
 
 jobs:
   build-and-test:
