@@ -30,3 +30,6 @@ keystore.properties
 AGENTS.md
 
 !gradle/wrapper/gradle-wrapper.jar
+
+# Generated analysis output
+graphify-out/

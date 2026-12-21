@@ -25,7 +25,7 @@
 
 ### Beta / Experimental
 
-- **Active Microphone Selection (Beta):** Choose between **Auto** and detected physical microphones (such as **Phone Mic (Back)**, **Phone Mic (Bottom)**, wired, or USB mics) directly from the app or quick panel. Selecting a phone or wired mic now actively suppresses Bluetooth headset SCO mic while keeping Bluetooth A2DP stereo output active (still in beta while testing across devices and games).
+- **Active Microphone Selection (Beta):** Choose between **Auto** and detected physical microphones (such as **Phone Mic (Back)**, **Phone Mic (Bottom)**, wired, or USB mics) directly from the app or quick panel. Selecting a phone or wired mic actively suppresses the Bluetooth headset SCO mic while keeping Bluetooth A2DP stereo output active. With **Calls & Recording** scope, the selected app also keeps playing on the connected external device during voice calls — including A2DP-only headsets and wired/USB audio, where no SCO device is present to hide (still in beta while testing across devices and games).
 
 ## Demo
 

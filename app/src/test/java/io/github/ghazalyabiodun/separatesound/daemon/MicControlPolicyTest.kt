@@ -97,12 +97,69 @@ class MicControlPolicyTest {
     }
 
     @Test
-    fun routingStaysActiveInCommunicationModeOnlyWhileBtScoIsSuppressed() {
-        assertFalse(AudioPolicyController.shouldPauseForAudioMode(AudioManager.MODE_NORMAL, btScoSuppressed = false))
-        assertFalse(AudioPolicyController.shouldPauseForAudioMode(AudioManager.MODE_IN_COMMUNICATION, btScoSuppressed = true))
-        assertTrue(AudioPolicyController.shouldPauseForAudioMode(AudioManager.MODE_IN_COMMUNICATION, btScoSuppressed = false))
-        assertTrue(AudioPolicyController.shouldPauseForAudioMode(AudioManager.MODE_IN_CALL, btScoSuppressed = true))
-        assertTrue(AudioPolicyController.shouldPauseForAudioMode(AudioManager.MODE_RINGTONE, btScoSuppressed = true))
+    fun routingStaysActiveInCommunicationModeOnlyForEnforcedPhoneMic() {
+        assertFalse(AudioPolicyController.shouldPauseForAudioMode(AudioManager.MODE_NORMAL, keepExternalRoutingInCall = false))
+        assertFalse(AudioPolicyController.shouldPauseForAudioMode(AudioManager.MODE_IN_COMMUNICATION, keepExternalRoutingInCall = true))
+        assertTrue(AudioPolicyController.shouldPauseForAudioMode(AudioManager.MODE_IN_COMMUNICATION, keepExternalRoutingInCall = false))
+        assertTrue(AudioPolicyController.shouldPauseForAudioMode(AudioManager.MODE_IN_CALL, keepExternalRoutingInCall = true))
+        assertTrue(AudioPolicyController.shouldPauseForAudioMode(AudioManager.MODE_RINGTONE, keepExternalRoutingInCall = true))
+    }
+
+    @Test
+    fun externalRoutingIsKeptInCallsForPhoneAndWiredMicsInAllScope() {
+        assertTrue(
+            MicPreferenceController.shouldKeepExternalRoutingInCall(
+                targetDeviceType = AudioDeviceInfo.TYPE_BUILTIN_MIC,
+                scope = MicScope.ALL,
+                suppressionPausedForCall = false
+            )
+        )
+        assertTrue(
+            MicPreferenceController.shouldKeepExternalRoutingInCall(
+                targetDeviceType = AudioDeviceInfo.TYPE_WIRED_HEADSET,
+                scope = MicScope.ALL,
+                suppressionPausedForCall = false
+            )
+        )
+        assertTrue(
+            MicPreferenceController.shouldKeepExternalRoutingInCall(
+                targetDeviceType = AudioDeviceInfo.TYPE_USB_HEADSET,
+                scope = MicScope.ALL,
+                suppressionPausedForCall = false
+            )
+        )
+    }
+
+    @Test
+    fun externalRoutingIsReleasedForAutoBluetoothOrRecordingOnlyScopes() {
+        assertFalse(
+            MicPreferenceController.shouldKeepExternalRoutingInCall(
+                targetDeviceType = 0,
+                scope = MicScope.ALL,
+                suppressionPausedForCall = false
+            )
+        )
+        assertFalse(
+            MicPreferenceController.shouldKeepExternalRoutingInCall(
+                targetDeviceType = AudioDeviceInfo.TYPE_BLUETOOTH_SCO,
+                scope = MicScope.ALL,
+                suppressionPausedForCall = false
+            )
+        )
+        assertFalse(
+            MicPreferenceController.shouldKeepExternalRoutingInCall(
+                targetDeviceType = AudioDeviceInfo.TYPE_BUILTIN_MIC,
+                scope = MicScope.MEDIA_ONLY,
+                suppressionPausedForCall = false
+            )
+        )
+        assertFalse(
+            MicPreferenceController.shouldKeepExternalRoutingInCall(
+                targetDeviceType = AudioDeviceInfo.TYPE_BUILTIN_MIC,
+                scope = MicScope.ALL,
+                suppressionPausedForCall = true
+            )
+        )
     }
 
     @Test

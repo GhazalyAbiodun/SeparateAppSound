@@ -45,7 +45,7 @@ class AudioPolicyController(private val context: Context) {
     private var modeListenerRegistered = false
 
     var onRoutingStateChanged: ((speakerName: String) -> Unit)? = null
-    var isBtScoSuppressedProvider: () -> Boolean = { false }
+    var keepExternalRoutingInCallProvider: () -> Boolean = { false }
 
     private val modeListener = AudioManager.OnModeChangedListener { mode ->
         updateForAudioMode(mode)
@@ -58,7 +58,7 @@ class AudioPolicyController(private val context: Context) {
         get() = if (activeDirection == RoutingDirection.PHONE_DEFAULT) activeTargetUids else currentSeedUids
 
     val isPausedForCall: Boolean
-        get() = wantActive && shouldPauseForAudioMode(audioManager.mode, isBtScoSuppressedProvider())
+        get() = wantActive && shouldPauseForAudioMode(audioManager.mode, keepExternalRoutingInCallProvider())
 
     val excludedUids: IntArray
         get() = currentSeedUids.copyOf()
@@ -72,7 +72,7 @@ class AudioPolicyController(private val context: Context) {
 
     private fun updateForAudioMode(mode: Int) {
         if (!wantActive) return
-        val shouldPause = shouldPauseForAudioMode(mode, isBtScoSuppressedProvider())
+        val shouldPause = shouldPauseForAudioMode(mode, keepExternalRoutingInCallProvider())
         if (shouldPause) {
             if (activePolicy != null || strategyController.isApplied) {
                 unregisterActivePolicy()
@@ -104,7 +104,7 @@ class AudioPolicyController(private val context: Context) {
             ?: error("Built-in speaker output device not found")
         val speakerName = deviceDisplayName(speaker)
 
-        if (shouldPauseForAudioMode(audioManager.mode, isBtScoSuppressedProvider())) {
+        if (shouldPauseForAudioMode(audioManager.mode, keepExternalRoutingInCallProvider())) {
             unregisterActivePolicy()
             return speakerName
         }
@@ -325,9 +325,9 @@ class AudioPolicyController(private val context: Context) {
             AudioDeviceInfo.TYPE_LINE_DIGITAL
         )
 
-        internal fun shouldPauseForAudioMode(mode: Int, btScoSuppressed: Boolean): Boolean {
+        internal fun shouldPauseForAudioMode(mode: Int, keepExternalRoutingInCall: Boolean): Boolean {
             if (mode == AudioManager.MODE_NORMAL) return false
-            if (mode == AudioManager.MODE_IN_COMMUNICATION && btScoSuppressed) return false
+            if (mode == AudioManager.MODE_IN_COMMUNICATION && keepExternalRoutingInCall) return false
             return true
         }
 

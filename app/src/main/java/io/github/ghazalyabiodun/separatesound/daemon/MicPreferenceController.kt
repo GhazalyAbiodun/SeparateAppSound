@@ -73,8 +73,20 @@ internal class MicPreferenceController(private val context: Context) {
     val isApplied: Boolean
         get() = managedBackups.isNotEmpty() || suppressedBtDevices.isNotEmpty()
 
-    val isSuppressingBluetoothSco: Boolean
-        get() = suppressedBtDevices.isNotEmpty() && !btSuppressionPausedForCall
+    /**
+     * True when a built-in/wired microphone is locked for calls ("Calls & Recording" scope).
+     *
+     * This deliberately does not depend on whether Bluetooth SCO devices were actually
+     * hidden. Many headsets expose SCO only once a call starts, and wired/USB setups have
+     * no SCO at all. AudioPolicyController uses this to keep the selected app's audio on
+     * the external device during calls.
+     */
+    val isCallMicEnforced: Boolean
+        get() = shouldKeepExternalRoutingInCall(
+            targetDeviceType = activeDeviceType,
+            scope = activeScope,
+            suppressionPausedForCall = btSuppressionPausedForCall
+        )
 
     private val modeListener = AudioManager.OnModeChangedListener { mode ->
         if (activeDeviceType <= 0 || isBluetoothMicType(activeDeviceType)) return@OnModeChangedListener
@@ -518,6 +530,16 @@ internal class MicPreferenceController(private val context: Context) {
             deviceType == AudioDeviceInfo.TYPE_BLUETOOTH_SCO ||
                 deviceType == AudioDeviceInfo.TYPE_BLE_HEADSET ||
                 deviceType == AudioDeviceInfo.TYPE_HEARING_AID
+
+        internal fun shouldKeepExternalRoutingInCall(
+            targetDeviceType: Int,
+            scope: MicScope,
+            suppressionPausedForCall: Boolean
+        ): Boolean {
+            if (suppressionPausedForCall) return false
+            if (targetDeviceType <= 0 || isBluetoothMicType(targetDeviceType)) return false
+            return scope == MicScope.ALL
+        }
 
         internal fun shouldSuppressBluetoothSco(
             targetDeviceType: Int,
