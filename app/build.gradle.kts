@@ -31,6 +31,22 @@ android {
         // so this single APK installs on every supported CPU architecture.
     }
 
+    // Two independently installable apps from one source tree, like a standard/lite pair.
+    // Lite keeps the core Shizuku routing but marks itself so optional features can be skipped.
+    flavorDimensions += "edition"
+    productFlavors {
+        create("full") {
+            dimension = "edition"
+            applicationId = "io.github.ghazalyabiodun.separatesound"
+            buildConfigField("boolean", "LITE", "false")
+        }
+        create("lite") {
+            dimension = "edition"
+            applicationId = "io.github.ghazalyabiodun.separatesoundlite"
+            buildConfigField("boolean", "LITE", "true")
+        }
+    }
+
     androidResources {
         localeFilters += "en"
     }

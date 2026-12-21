@@ -27,9 +27,16 @@ jobs:
       - name: Build Debug APK
         run: ./gradlew assembleDebug --no-daemon
 
-      - name: Upload CI Debug APK
+      - name: Upload Full Debug APK
         uses: actions/upload-artifact@v4
         with:
           name: separate-sound-debug
-          path: app/build/outputs/apk/debug/*.apk
+          path: app/build/outputs/apk/full/debug/*.apk
+          if-no-files-found: error
+
+      - name: Upload Lite Debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: separate-sound-lite-debug
+          path: app/build/outputs/apk/lite/debug/*.apk
           if-no-files-found: error
