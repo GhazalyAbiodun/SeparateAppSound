@@ -133,9 +133,9 @@ jobs:
           PREV_TAG=$(git -c versionsort.suffix=- tag --sort=-v:refname | grep -v "^v${VER}\$" | head -n1 || true)
           {
             if [[ "$VER" == *-* ]]; then
-              echo "## Separate App Sound v${VER} (Beta)"
+              echo "## Separate Sound v${VER} (Beta)"
             else
-              echo "## Separate App Sound v${VER}"
+              echo "## Separate Sound v${VER}"
             fi
             echo ""
             echo "Route selected apps to Bluetooth, wired headphones, or USB audio while keeping other apps on the phone speaker (with Standard / Phone First routing, independent volume control, Quick Panel, HyperOS Island / Live Update controls, and experimental Active Mic selection in Beta)."
@@ -159,7 +159,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.meta.outputs.tag_name }}
-          name: Separate App Sound ${{ steps.meta.outputs.tag_name }}
+          name: Separate Sound ${{ steps.meta.outputs.tag_name }}
           prerelease: ${{ steps.meta.outputs.prerelease }}
           body_path: dist/RELEASE_NOTES.md
           generate_release_notes: false

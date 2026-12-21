@@ -14,6 +14,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "SeparateAppSound"
+rootProject.name = "SeparateSound"
 include(":hiddenapi")
 include(":app")

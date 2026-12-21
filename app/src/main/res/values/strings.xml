@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Separate App Sound</string>
+    <string name="app_name">Separate Sound</string>
 
     <!-- Notifications -->
-    <string name="notif_channel_name">Separate App Sound Status</string>
+    <string name="notif_channel_name">Separate Sound Status</string>
     <string name="notif_channel_desc">Shows live audio routing status between external audio and phone speaker</string>
     <string name="notif_live_channel_name">Live Sound Status</string>
     <string name="notif_live_channel_desc">Shows active routing in Android Live Updates and Dynamic Island</string>

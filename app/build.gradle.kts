@@ -17,11 +17,11 @@ fun signingProp(envKey: String, propKey: String): String? =
         ?: keystoreProps.getProperty(propKey)?.takeIf { it.isNotBlank() }
 
 android {
-    namespace = "com.separatesound"
+    namespace = "io.github.ghazalyabiodun.separatesound"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.separatesound"
+        applicationId = "io.github.ghazalyabiodun.separatesound"
         minSdk = 31
         targetSdk = 36
         versionCode = providers.gradleProperty("versionCode").map(String::toInt).getOrElse(100199)

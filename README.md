@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/banner.png" alt="Separate App Sound" width="100%">
+  <img src="docs/assets/banner.png" alt="Separate Sound" width="100%">
 </p>
 
 <p align="center">
@@ -9,7 +9,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Android-12%2B-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 12+">
   <img src="https://img.shields.io/badge/No%20Root-Shizuku-00ACC1?style=flat-square" alt="No Root Required (Shizuku)">
-  <a href="https://github.com/Ziadzero0/SeparateAppSound/releases"><img src="https://img.shields.io/badge/Release-Stable-16A34A?style=flat-square" alt="Stable"></a>
+  <a href="https://github.com/GhazalyAbiodun/SeparateAppSound/releases"><img src="https://img.shields.io/badge/Release-Stable-16A34A?style=flat-square" alt="Stable"></a>
 </p>
 
 ---
@@ -88,9 +88,9 @@
 
 ## Download
 
-[![Download Latest APK](https://img.shields.io/github/v/release/Ziadzero0/SeparateAppSound?style=flat-square&label=Download&color=16A34A)](https://github.com/Ziadzero0/SeparateAppSound/releases/latest)
+[![Download Latest APK](https://img.shields.io/github/v/release/GhazalyAbiodun/SeparateAppSound?style=flat-square&label=Download&color=16A34A)](https://github.com/GhazalyAbiodun/SeparateAppSound/releases/latest)
 
-Get the latest APK from [Releases](https://github.com/Ziadzero0/SeparateAppSound/releases/latest).
+Get the latest APK from [Releases](https://github.com/GhazalyAbiodun/SeparateAppSound/releases/latest).
 
 ## Requirements
 
@@ -112,3 +112,7 @@ Get the latest APK from [Releases](https://github.com/Ziadzero0/SeparateAppSound
 ```
 
 </details>
+
+## Credits
+
+Personal build based on the original [Separate App Sound](https://github.com/Ziadzero0/SeparateAppSound) by [@Ziadzero0](https://github.com/Ziadzero0). Thanks to the original author and to the [Shizuku](https://shizuku.rikka.app/) project.

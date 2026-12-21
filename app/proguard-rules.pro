@@ -1,16 +1,16 @@
 # Privileged root daemon started via app_process
--keep class com.separatesound.daemon.AudioRoutingDaemon {
+-keep class io.github.ghazalyabiodun.separatesound.daemon.AudioRoutingDaemon {
     public static void main(java.lang.String[]);
 }
 
 # Shizuku UserService instantiated via reflection by Shizuku framework
--keep class com.separatesound.shizuku.ShizukuEngineService { *; }
+-keep class io.github.ghazalyabiodun.separatesound.shizuku.ShizukuEngineService { *; }
 
 # AIDL Binder interfaces
--keep class com.separatesound.shizuku.ISeparateSoundEngine { *; }
--keep class com.separatesound.shizuku.ISeparateSoundEngine$** { *; }
--keep class com.separatesound.shizuku.ISeparateSoundEngineCallback { *; }
--keep class com.separatesound.shizuku.ISeparateSoundEngineCallback$** { *; }
+-keep class io.github.ghazalyabiodun.separatesound.shizuku.ISeparateSoundEngine { *; }
+-keep class io.github.ghazalyabiodun.separatesound.shizuku.ISeparateSoundEngine$** { *; }
+-keep class io.github.ghazalyabiodun.separatesound.shizuku.ISeparateSoundEngineCallback { *; }
+-keep class io.github.ghazalyabiodun.separatesound.shizuku.ISeparateSoundEngineCallback$** { *; }
 -keep class * implements android.os.IInterface {
     static final java.lang.String DESCRIPTOR;
 }
