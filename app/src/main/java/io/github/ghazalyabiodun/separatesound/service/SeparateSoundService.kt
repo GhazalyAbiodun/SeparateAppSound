@@ -72,6 +72,10 @@ class SeparateSoundService : Service() {
 
     private val mainHandler = Handler(Looper.getMainLooper())
     private val worker = Executors.newSingleThreadExecutor()
+    @Volatile
+    private var restartAttempts = 0
+    @Volatile
+    private var pendingRestart: Runnable? = null
     private val rootTransport = DaemonClient()
     private val shizukuTransport by lazy { ShizukuEngineClient(this) }
     private var activeTransport: EngineTransport? = null
@@ -579,6 +583,7 @@ class SeparateSoundService : Service() {
     }
 
     private fun stopDaemonLocked() {
+        cancelDaemonRestart()
         daemonReady = false
         lastSentConfig = null
         pendingConfig = null
@@ -613,6 +618,7 @@ class SeparateSoundService : Service() {
         when (json.optString("type")) {
             DaemonProtocol.EVENT_READY -> {
                 daemonReady = true
+                restartAttempts = 0
                 val uid = json.optInt("uid", -1).takeIf { it >= 0 }
                 _status.update { it.copy(daemonRunning = true, daemonUid = uid, lastError = null) }
                 worker.execute {
@@ -818,9 +824,45 @@ class SeparateSoundService : Service() {
             )
         }
         if (errorReason != null && (prefs.isEnabled || !prefs.selectedMicKey.isNullOrBlank())) {
-            updateNotification(getString(R.string.notif_daemon_stopped, errorReason))
+            updateNotification(getString(R.string.notif_daemon_restarting, errorReason))
+            scheduleDaemonRestart()
         }
         SeparateSoundTileService.requestSync(this)
+    }
+
+    /**
+     * The privileged engine runs in its own Shizuku process. If Android kills that process
+     * under memory pressure, the audio policy dies with it and all sound falls back to the
+     * system default (Bluetooth). Retry with backoff while routing is still wanted, then
+     * reset once the engine reports ready again.
+     */
+    private fun scheduleDaemonRestart() {
+        mainHandler.post {
+            if (pendingRestart != null) return@post
+            val delayMs = when {
+                restartAttempts <= 0 -> 750L
+                restartAttempts == 1 -> 2_000L
+                restartAttempts == 2 -> 5_000L
+                else -> 10_000L
+            }
+            restartAttempts++
+            val runnable = Runnable {
+                pendingRestart = null
+                if (!prefs.isEnabled && prefs.selectedMicKey.isNullOrBlank()) {
+                    restartAttempts = 0
+                    return@Runnable
+                }
+                reconcileAsync()
+            }
+            pendingRestart = runnable
+            mainHandler.postDelayed(runnable, delayMs)
+        }
+    }
+
+    private fun cancelDaemonRestart() {
+        pendingRestart?.let { mainHandler.removeCallbacks(it) }
+        pendingRestart = null
+        restartAttempts = 0
     }
 
     private fun shutdownAndStopSelf() {

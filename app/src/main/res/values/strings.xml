@@ -24,6 +24,7 @@
     <string name="notif_mic_waiting">Selected microphone disconnected (using system default)</string>
     <string name="notif_error_format">Routing error: %1$s</string>
     <string name="notif_daemon_stopped">Audio daemon stopped: %1$s</string>
+    <string name="notif_daemon_restarting">Restarting audio routing (%1$s)…</string>
     <string name="notif_action_panel">Switch App</string>
     <string name="notif_action_stop">Stop</string>
     <string name="notif_action_vol_down">−10%</string>

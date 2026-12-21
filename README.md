@@ -19,6 +19,7 @@
 - **Multi-App Audio Routing:** Select one or more apps to play on **Bluetooth**, **3.5mm AUX**, or **USB-C** audio devices while the rest of your phone stays on the built-in speaker.
 - **Standard & Phone First Modes:** Use **Standard** mode or switch to **Phone First** so side volume buttons control the phone speaker while only selected apps route to external audio.
 - **Keep Alerts & Ringtone on Phone:** Route notifications, ringtones, and alarms to your phone speaker instead of the external speaker.
+- **Stays Alive:** Routing runs in a foreground service and is restored after reboot, app updates, or if Android kills the privileged audio engine under memory pressure. Battery-optimization exemption can be enabled from Help/About.
 - **Independent Volume Control:** Adjust separated app volume and phone speaker volume independently from the notification bar (`-10%` / `+10%`), main screen, or Quick Audio Switcher.
 - **Quick Audio Switcher & Live Notifications:** Switch apps, toggle routing, and adjust live volumes from a floating panel, with **Auto**, **Live**, and **Standard** notification styles.
 - **Update Alerts:** Optional automatic or manual update checks against GitHub Releases (Stable & Beta channels) with direct links to download or skip.
