@@ -1,8 +1,11 @@
-# ARCHITECTURE.md — SeparateAppSound (fork reference)
+# ARCHITECTURE.md — SeparateAppSound (upstream baseline reference)
 
-> Analysis snapshot of `Ziadzero0/SeparateAppSound` as read from this working copy.
-> This document is descriptive only (no source changes). It is meant to guide a safe
-> rebrand/fork to `io.github.ghazalyabiodun.separatesound` ("Separate Sound").
+> Analysis snapshot of upstream `Ziadzero0/SeparateAppSound` as originally read from this
+> working copy. This document describes the **baseline**, not the current `my-version`
+> branch. The personal fork has since been rebranded to
+> `io.github.ghazalyabiodun.separatesound` ("Separate Sound"), builds a single universal
+> debug APK on every `my-version` push, removed the HyperOS Island notification path, and
+> added boot-restart / battery-optimization resilience.
 
 ## 1. What the app does (high level)
 
