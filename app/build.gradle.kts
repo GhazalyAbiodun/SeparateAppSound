@@ -27,9 +27,8 @@ android {
         versionCode = providers.gradleProperty("versionCode").map(String::toInt).getOrElse(100199)
         versionName = providers.gradleProperty("versionName").getOrElse("1.0.1")
 
-        ndk {
-            abiFilters += listOf("arm64-v8a", "armeabi-v7a")
-        }
+        // Universal APK: pure Kotlin/Java with no native libraries and no ABI splits,
+        // so this single APK installs on every supported CPU architecture.
     }
 
     androidResources {
