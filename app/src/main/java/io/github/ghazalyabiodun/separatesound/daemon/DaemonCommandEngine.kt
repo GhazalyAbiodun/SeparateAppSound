@@ -2,7 +2,6 @@ package io.github.ghazalyabiodun.separatesound.daemon
 
 import android.os.Handler
 import android.os.Looper
-import io.github.ghazalyabiodun.separatesound.BuildConfig
 import io.github.ghazalyabiodun.separatesound.data.MicScope
 import io.github.ghazalyabiodun.separatesound.data.RoutingDirection
 import org.json.JSONObject
@@ -20,16 +19,14 @@ class DaemonCommandEngine(
 ) {
     private val policyController = AudioPolicyController(context)
     private val focusController = FocusController(context)
-    private val micController by lazy { MicPreferenceController(context) }
+    private val micController = MicPreferenceController(context)
     private val volumeController = DeviceVolumeController(context)
     private val appVolumeController = PerAppVolumeController(context, mainHandler)
     private val quickCollector = QuickStateCollector(context)
 
     init {
-        if (!BuildConfig.LITE) {
-            policyController.keepExternalRoutingInCallProvider = { micController.isCallMicEnforced }
-            micController.onSuppressionStateChanged = { policyController.reevaluateAudioMode() }
-        }
+        policyController.keepExternalRoutingInCallProvider = { micController.isCallMicEnforced }
+        micController.onSuppressionStateChanged = { policyController.reevaluateAudioMode() }
         policyController.onRoutingStateChanged = { speakerName ->
             syncAppVolumeTargets()
             emit(
@@ -160,10 +157,6 @@ class DaemonCommandEngine(
             }
 
             DaemonProtocol.CMD_SET_MIC -> {
-                if (BuildConfig.LITE) {
-                    emit(DaemonProtocol.errorEvent("Microphone selection is not available in Lite"))
-                    return false
-                }
                 val micKey = DaemonProtocol.parseMicKey(json)
                 val deviceType = DaemonProtocol.parseMicDeviceType(json)
                 val address = DaemonProtocol.parseMicAddress(json)
@@ -238,10 +231,8 @@ class DaemonCommandEngine(
             policyController.stop()
             focusController.restore()
             appVolumeController.restoreAll()
-            if (!BuildConfig.LITE) {
-                micController.onSuppressionStateChanged = null
-                micController.restore()
-            }
+            micController.onSuppressionStateChanged = null
+            micController.restore()
         }
     }
 

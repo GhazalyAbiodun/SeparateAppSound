@@ -8,7 +8,6 @@ import android.app.Service
 import android.content.Intent
 import androidx.core.app.NotificationCompat
 import androidx.core.graphics.drawable.toBitmap
-import io.github.ghazalyabiodun.separatesound.BuildConfig
 import io.github.ghazalyabiodun.separatesound.R
 import io.github.ghazalyabiodun.separatesound.data.AppPrefs
 import io.github.ghazalyabiodun.separatesound.data.NotificationDisplayMode
@@ -85,12 +84,7 @@ internal class ServiceNotificationController(
 
     fun build(contentText: String, currentStatus: ServiceStatus): Notification {
         val caps = NotificationCapabilitiesHelper.detect(service)
-        // Lite always uses the plain notification: no Live Update promotion or pill work.
-        val effectiveMode = if (BuildConfig.LITE) {
-            NotificationDisplayMode.STANDARD
-        } else {
-            caps.resolveEffectiveMode(prefs.notificationMode)
-        }
+        val effectiveMode = caps.resolveEffectiveMode(prefs.notificationMode)
         val channelId = if (effectiveMode == NotificationDisplayMode.STANDARD) {
             CHANNEL_ID
         } else {
@@ -194,7 +188,7 @@ internal class ServiceNotificationController(
             else -> contentText
         }
 
-        val pillText = if (BuildConfig.LITE) "" else NotificationPillHelper.buildShortPillText(
+        val pillText = NotificationPillHelper.buildShortPillText(
             appLabel = compactAppsLabel,
             externalName = extName,
             routingActive = routingActive,

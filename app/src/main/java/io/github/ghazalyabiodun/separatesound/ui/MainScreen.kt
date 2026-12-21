@@ -25,7 +25,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import io.github.ghazalyabiodun.separatesound.BuildConfig
 import io.github.ghazalyabiodun.separatesound.R
 import io.github.ghazalyabiodun.separatesound.data.AppEntry
 import io.github.ghazalyabiodun.separatesound.data.ExternalOutputMode
@@ -112,15 +111,13 @@ fun MainScreen(
                 onPrivilegePillClick = onPrivilegePillClick
             )
 
-            if (!BuildConfig.LITE) {
-                UpdateBannerCard(
-                    updateState = updateState,
-                    dismissedTag = dismissedUpdateTag,
-                    onOpenDialog = { showUpdateDialog = true },
-                    onOpenGitHub = onOpenReleasePage,
-                    onSkip = onSkipUpdate
-                )
-            }
+            UpdateBannerCard(
+                updateState = updateState,
+                dismissedTag = dismissedUpdateTag,
+                onOpenDialog = { showUpdateDialog = true },
+                onOpenGitHub = onOpenReleasePage,
+                onSkip = onSkipUpdate
+            )
 
             if (!status.lastError.isNullOrBlank()) {
                 ErrorBanner(message = status.lastError)
@@ -178,13 +175,13 @@ fun MainScreen(
             onSelectUpdateChannel = onSelectUpdateChannel,
             onToggleAutoCheckUpdates = onToggleAutoCheckUpdates,
             onCheckForUpdates = onCheckForUpdates,
-            onOpenUpdateDialog = { if (!BuildConfig.LITE) showUpdateDialog = true },
+            onOpenUpdateDialog = { showUpdateDialog = true },
             onOpenReleasePage = onOpenReleasePage,
             onDismiss = { showHelpAbout = false }
         )
     }
 
-    if (!BuildConfig.LITE && showUpdateDialog) {
+    if (showUpdateDialog) {
         UpdateDialog(
             updateState = updateState,
             onOpenGitHub = onOpenReleasePage,

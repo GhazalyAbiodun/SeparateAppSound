@@ -88,9 +88,7 @@ class MainActivity : ComponentActivity() {
         updateChannel = prefs.updateChannel
         autoCheckUpdates = prefs.autoCheckUpdates
         dismissedUpdateTag = prefs.dismissedUpdateTag
-        if (!BuildConfig.LITE) {
-            updateManager.checkForUpdates(BuildConfig.VERSION_NAME, manual = false)
-        }
+        updateManager.checkForUpdates(BuildConfig.VERSION_NAME, manual = false)
 
         Shizuku.addBinderReceivedListenerSticky(shizukuBinderListener)
         Shizuku.addBinderDeadListener(shizukuBinderDeadListener)
@@ -165,11 +163,7 @@ class MainActivity : ComponentActivity() {
                     dismissedUpdateTag = dismissedUpdateTag,
                     onSelectUpdateChannel = ::onSelectUpdateChannel,
                     onToggleAutoCheckUpdates = ::onToggleAutoCheckUpdates,
-                    onCheckForUpdates = {
-                        if (!BuildConfig.LITE) {
-                            updateManager.checkForUpdates(BuildConfig.VERSION_NAME, manual = true)
-                        }
-                    },
+                    onCheckForUpdates = { updateManager.checkForUpdates(BuildConfig.VERSION_NAME, manual = true) },
                     onSkipUpdate = { tag ->
                         dismissedUpdateTag = tag
                         updateManager.skipVersion(tag)
@@ -188,7 +182,7 @@ class MainActivity : ComponentActivity() {
         SeparateSoundService.refreshIdleState(this)
         SeparateSoundService.refreshNotificationIfRunning(this)
         checkPrivilegesAsync()
-        if (!BuildConfig.LITE && prefs.separateVolumeEnabled) {
+        if (prefs.separateVolumeEnabled) {
             SeparateSoundService.refreshVolumes(this)
         }
     }
@@ -311,9 +305,7 @@ class MainActivity : ComponentActivity() {
     private fun onSelectUpdateChannel(channel: UpdateChannel) {
         updateChannel = channel
         prefs.updateChannel = channel
-        if (!BuildConfig.LITE) {
-            updateManager.checkForUpdates(BuildConfig.VERSION_NAME, manual = true)
-        }
+        updateManager.checkForUpdates(BuildConfig.VERSION_NAME, manual = true)
     }
 
     private fun onToggleAutoCheckUpdates(enabled: Boolean) {

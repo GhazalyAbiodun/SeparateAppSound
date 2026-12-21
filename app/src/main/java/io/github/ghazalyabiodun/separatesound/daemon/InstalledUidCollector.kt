@@ -9,7 +9,6 @@ import android.content.pm.ResolveInfo
 import android.os.Build
 import android.os.UserHandle
 import android.os.UserManager
-import io.github.ghazalyabiodun.separatesound.BuildConfig
 import java.lang.reflect.Method
 
 /** Collects installed application metadata across user profiles for UID audio routing planning. */
@@ -21,8 +20,7 @@ internal class InstalledUidCollector(private val context: Context) {
     fun collectInstalledAppUids(): List<UidRoutingPlanner.AppUidInfo> {
         val result = ArrayList<UidRoutingPlanner.AppUidInfo>(256)
         val runningUids = collectRunningUids()
-        // Lite scans only the current profile: fewer PackageManager calls and less allocation.
-        val profiles: List<UserHandle> = if (BuildConfig.LITE) emptyList() else resolveAllUserHandles()
+        val profiles: List<UserHandle> = resolveAllUserHandles()
 
         if (profiles.isEmpty()) {
             appendAppsFromPackageManager(context.packageManager, runningUids, result)

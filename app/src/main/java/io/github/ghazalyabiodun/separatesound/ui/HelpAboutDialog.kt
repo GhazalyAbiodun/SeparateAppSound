@@ -121,18 +121,16 @@ fun HelpAboutDialog(
                         onSelectThemeMode = onSelectThemeMode,
                         onToggleDynamicColor = onToggleDynamicColor
                     )
-                    if (!BuildConfig.LITE) {
-                        UpdatesCard(
-                            updateChannel = updateChannel,
-                            autoCheckUpdates = autoCheckUpdates,
-                            updateState = updateState,
-                            onSelectChannel = onSelectUpdateChannel,
-                            onToggleAutoCheck = onToggleAutoCheckUpdates,
-                            onCheckNow = onCheckForUpdates,
-                            onOpenUpdateDialog = onOpenUpdateDialog,
-                            onOpenGitHub = onOpenReleasePage
-                        )
-                    }
+                    UpdatesCard(
+                        updateChannel = updateChannel,
+                        autoCheckUpdates = autoCheckUpdates,
+                        updateState = updateState,
+                        onSelectChannel = onSelectUpdateChannel,
+                        onToggleAutoCheck = onToggleAutoCheckUpdates,
+                        onCheckNow = onCheckForUpdates,
+                        onOpenUpdateDialog = onOpenUpdateDialog,
+                        onOpenGitHub = onOpenReleasePage
+                    )
                     AboutAppCard(status = status)
                     Spacer(modifier = Modifier.height(12.dp))
                 }

@@ -24,17 +24,6 @@
 - **Quick Audio Switcher & Live Notifications:** Switch apps, toggle routing, and adjust live volumes from a floating panel, with **Auto**, **Live**, and **Standard** notification styles.
 - **Update Alerts:** Optional automatic or manual update checks against GitHub Releases (Stable & Beta channels) with direct links to download or skip.
 
-### Two installable apps
-
-Both builds come from the same source and can be installed side by side:
-
-| Build | Package | Best for |
-| --- | --- | --- |
-| **Separate Sound** | `io.github.ghazalyabiodun.separatesound` | Full feature set |
-| **Separate Sound Lite** | `io.github.ghazalyabiodun.separatesoundlite` | Low-RAM devices; core Shizuku routing only |
-
-Lite keeps the routing engine, foreground survival, and Quick Audio Switcher, but skips update checks, microphone selection, live/pill notifications, independent volume controls, and multi-profile app scans. Debug signing keys change each CI run, so uninstall the same build before updating it (the two packages do not conflict with each other).
-
 ### Beta / Experimental
 
 - **Active Microphone Selection (Beta):** Choose between **Auto** and detected physical microphones (such as **Phone Mic (Back)**, **Phone Mic (Bottom)**, wired, or USB mics) directly from the app or quick panel. Selecting a phone or wired mic actively suppresses the Bluetooth headset SCO mic while keeping Bluetooth A2DP stereo output active. With **Calls & Recording** scope, the selected app also keeps playing on the connected external device during voice calls — including A2DP-only headsets and wired/USB audio, where no SCO device is present to hide (still in beta while testing across devices and games).

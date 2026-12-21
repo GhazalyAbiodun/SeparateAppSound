@@ -22,21 +22,14 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Run Unit Tests
-        run: ./gradlew testFullDebugUnitTest testLiteDebugUnitTest --no-daemon
+        run: ./gradlew testDebugUnitTest --no-daemon
 
       - name: Build Debug APK
         run: ./gradlew assembleDebug --no-daemon
 
-      - name: Upload Full Debug APK
+      - name: Upload CI Debug APK
         uses: actions/upload-artifact@v4
         with:
           name: separate-sound-debug
-          path: app/build/outputs/apk/full/debug/*.apk
-          if-no-files-found: error
-
-      - name: Upload Lite Debug APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: separate-sound-lite-debug
-          path: app/build/outputs/apk/lite/debug/*.apk
+          path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error

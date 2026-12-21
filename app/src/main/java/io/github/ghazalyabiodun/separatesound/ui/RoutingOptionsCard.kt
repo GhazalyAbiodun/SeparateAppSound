@@ -26,7 +26,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import io.github.ghazalyabiodun.separatesound.BuildConfig
 import io.github.ghazalyabiodun.separatesound.R
 import io.github.ghazalyabiodun.separatesound.data.ExternalOutputMode
 import io.github.ghazalyabiodun.separatesound.data.MicScope
@@ -133,20 +132,18 @@ internal fun AudioRoutingCard(
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
             Spacer(modifier = Modifier.height(12.dp))
 
-            if (!BuildConfig.LITE) {
-                ActiveMicSelector(
-                    selectedMicKey = status.selectedMicKey,
-                    micScope = status.micScope,
-                    availableMics = status.availableMics,
-                    onSelectMicKey = onSelectMicKey,
-                    onSelectMicScope = onSelectMicScope,
-                    compact = false
-                )
+            ActiveMicSelector(
+                selectedMicKey = status.selectedMicKey,
+                micScope = status.micScope,
+                availableMics = status.availableMics,
+                onSelectMicKey = onSelectMicKey,
+                onSelectMicScope = onSelectMicScope,
+                compact = false
+            )
 
-                Spacer(modifier = Modifier.height(14.dp))
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
-                Spacer(modifier = Modifier.height(12.dp))
-            }
+            Spacer(modifier = Modifier.height(14.dp))
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+            Spacer(modifier = Modifier.height(12.dp))
 
             Text(
                 text = stringResource(R.string.option_privilege_title),
@@ -173,7 +170,7 @@ internal fun AudioRoutingCard(
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
-            if (!BuildConfig.LITE && status.notificationCapabilities.hasEnhancedModes) {
+            if (status.notificationCapabilities.hasEnhancedModes) {
                 Spacer(modifier = Modifier.height(14.dp))
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
                 Spacer(modifier = Modifier.height(12.dp))
@@ -189,73 +186,71 @@ internal fun AudioRoutingCard(
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
             Spacer(modifier = Modifier.height(12.dp))
 
-            if (!BuildConfig.LITE) {
-                NotificationVolumeTargetSection(
-                    selectedTarget = status.notificationVolumeTarget,
-                    onSelectTarget = onSelectNotificationVolumeTarget
+            NotificationVolumeTargetSection(
+                selectedTarget = status.notificationVolumeTarget,
+                onSelectTarget = onSelectNotificationVolumeTarget
+            )
+
+            Spacer(modifier = Modifier.height(12.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = stringResource(R.string.option_notif_use_self_icon_title),
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.Medium
+                    )
+                    Text(
+                        text = stringResource(R.string.option_notif_use_self_icon_desc),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                Spacer(modifier = Modifier.width(12.dp))
+                Switch(
+                    checked = status.useOwnAppNotificationIcon,
+                    onCheckedChange = onToggleUseOwnAppNotificationIcon
                 )
+            }
 
-                Spacer(modifier = Modifier.height(12.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = stringResource(R.string.option_notif_use_self_icon_title),
-                            style = MaterialTheme.typography.bodyMedium,
-                            fontWeight = FontWeight.Medium
-                        )
-                        Text(
-                            text = stringResource(R.string.option_notif_use_self_icon_desc),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                    Spacer(modifier = Modifier.width(12.dp))
-                    Switch(
-                        checked = status.useOwnAppNotificationIcon,
-                        onCheckedChange = onToggleUseOwnAppNotificationIcon
+            Spacer(modifier = Modifier.height(14.dp))
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+            Spacer(modifier = Modifier.height(12.dp))
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = stringResource(R.string.option_volume_title),
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.Medium
+                    )
+                    Text(
+                        text = stringResource(R.string.option_volume_desc),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
+                Spacer(modifier = Modifier.width(12.dp))
+                Switch(
+                    checked = status.separateVolumeEnabled,
+                    onCheckedChange = onToggleSeparateVolume
+                )
+            }
 
-                Spacer(modifier = Modifier.height(14.dp))
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
-                Spacer(modifier = Modifier.height(12.dp))
-
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = stringResource(R.string.option_volume_title),
-                            style = MaterialTheme.typography.bodyMedium,
-                            fontWeight = FontWeight.Medium
-                        )
-                        Text(
-                            text = stringResource(R.string.option_volume_desc),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                    Spacer(modifier = Modifier.width(12.dp))
-                    Switch(
-                        checked = status.separateVolumeEnabled,
-                        onCheckedChange = onToggleSeparateVolume
+            AnimatedVisibility(visible = status.separateVolumeEnabled) {
+                Column(modifier = Modifier.padding(top = 12.dp)) {
+                    LiveVolumeSlidersSection(
+                        status = status,
+                        onChangeSpeakerVolume = onChangeSpeakerVolume,
+                        onChangeExternalVolume = onChangeExternalVolume
                     )
-                }
-
-                AnimatedVisibility(visible = status.separateVolumeEnabled) {
-                    Column(modifier = Modifier.padding(top = 12.dp)) {
-                        LiveVolumeSlidersSection(
-                            status = status,
-                            onChangeSpeakerVolume = onChangeSpeakerVolume,
-                            onChangeExternalVolume = onChangeExternalVolume
-                        )
-                    }
                 }
             }
         }

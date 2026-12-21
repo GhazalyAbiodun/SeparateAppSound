@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <!-- Lite is a separate installable app with its own identity. -->
-    <string name="app_name">Separate Sound Lite</string>
-</resources>
